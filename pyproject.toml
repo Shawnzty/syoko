@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "syoko"
+version = "0.1.0"
+description = "Local CLI for turning a PDF paper library into a searchable research corpus."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+syoko = "syoko.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["syoko*"]

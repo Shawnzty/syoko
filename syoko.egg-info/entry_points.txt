@@ -1,0 +1,2 @@
+[console_scripts]
+syoko = syoko.cli:main

@@ -1,0 +1,44 @@
+paths:
+  project_root: /Users/tianyi/Documents/Zheng/Code/syoko
+  papers_dir: /Users/tianyi/Documents/Zheng/Paper_small_batch
+
+storage:
+  paper_index: data/index/papers.jsonl
+  extracted_dir: data/extracted
+  search_db: data/search/syoko.sqlite
+  question_dir: data/questions
+
+digest:
+  backend: pdftotext
+  splitter_version: v1
+  preserve_page_numbers: true
+  detect_sections: true
+  detect_figures_tables: true
+  parallel_extract_workers: 4
+
+search:
+  backend: sqlite_fts5
+  default_limit: 20
+
+cascade:
+  stage1_recall_floor: 50
+  stage2_recall_floor: 15
+  stage3_recall_floor: 5
+
+ask:
+  save_answer_draft: true
+  require_paragraph_citations: true
+  default_length: standard
+  answer_filename_date_format: "%Y-%m-%d"
+
+enrichment:
+  metadata_model: gpt-5.5
+  tldr_model: gpt-5.5
+
+hermes:
+  session_name: syoko
+  reuse_session: true
+  auto_create_session: true
+  output_mode: terminal
+  terminal_app: terminal
+  terminal_keep_open: true
